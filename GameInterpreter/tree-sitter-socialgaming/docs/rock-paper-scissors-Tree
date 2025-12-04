@@ -1,0 +1,280 @@
+( game 
+    (comment) 
+    (comment) 
+    configuration: ( configuration
+        name: (quoted_string contents: (string_text)) 
+        player_range: (number_range (number) (number)) 
+        has_audience: (boolean) (setup_rule 
+            name: (identifier) 
+            prompt: (quoted_string contents: (string_text)) 
+            range: (number_range (number) (number))
+        )
+    ) 
+    (comment) 
+    constants: (constants 
+        map: (value_map (map_entry 
+            key: (identifier) 
+            value: (expression (list_literal elements: (expression_list 
+                (expression (value_map 
+                    (map_entry key: (identifier) value: (expression (quoted_string contents: (string_text)))) 
+                    (map_entry key: (identifier) value: (expression (quoted_string contents: (string_text))))
+                )) 
+                (expression (value_map 
+                    (map_entry key: (identifier) value: (expression (quoted_string contents: (string_text)))) 
+                    (map_entry key: (identifier) value: (expression (quoted_string contents: (string_text))))
+                )) 
+                (expression (value_map 
+                    (map_entry key: (identifier) value: (expression (quoted_string contents: (string_text)))) 
+                    (map_entry key: (identifier) value: (expression (quoted_string contents: (string_text))))
+                ))
+            ))))
+        )
+    ) 
+    (comment) 
+    variables: (variables 
+        map: (value_map (map_entry 
+            key: (identifier) 
+            value: (expression (list_literal))
+        ))
+    ) 
+    (comment) 
+    (comment) 
+    (comment) 
+    per_player: (per_player 
+        map: (value_map (map_entry 
+            key: (identifier) 
+            value: (expression (number))
+        ))
+    ) 
+    (comment) 
+    (comment) 
+    (comment) 
+    per_audience: (per_audience 
+        map: (value_map)
+    ) 
+    (comment) 
+    (comment) 
+    rules: (rules 
+        body: (body (rule 
+                (for 
+                    element: (identifier) 
+                    list: (expression 
+                        (expression 
+                            (expression (identifier)) 
+                            identifier: (identifier)
+                        ) 
+                        builtin: (builtin) 
+                        (argument_list 
+                            arguments: (expression_list (expression (number)))
+                        )
+                    ) 
+                    body: (body 
+                        (rule (discard 
+                            count: (expression 
+                                (expression (identifier)) 
+                                builtin: (builtin) 
+                                (argument_list)
+                            ) 
+                            source: (qualified_identifier (identifier))
+                        )) 
+                        (rule (message 
+                            players: (player_set) 
+                            content: (expression 
+                                (quoted_string 
+                                    contents: (string_text) 
+                                    contents: (string_interpolation 
+                                        expression: (expression (identifier))
+                                    ) 
+                                    contents: (string_text)
+                                )
+                            )
+                        )) 
+                        (rule 
+                            (parallel_for 
+                                element: (identifier) 
+                                list: (expression (identifier)) 
+                                body: (body 
+                                    (rule 
+                                        (input_choice 
+                                            player: (qualified_identifier (identifier)) 
+                                            prompt: (expression 
+                                                (quoted_string 
+                                                    contents: (string_interpolation 
+                                                        expression: (expression 
+                                                            (expression (identifier)) 
+                                                            identifier: (identifier)
+                                                        )
+                                                    ) 
+                                                    contents: (string_text)
+                                                )
+                                            ) 
+                                            choices: (expression 
+                                                (expression (identifier)) 
+                                                identifier: (identifier)
+                                            ) 
+                                            target: (qualified_identifier (identifier) (identifier)) 
+                                            timeout: (expression (number))
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                ) 
+                (rule 
+                    (for 
+                        element: (identifier) 
+                        list: (expression (identifier)) 
+                        body: (body 
+                            (rule 
+                                (match 
+                                    target: (expression 
+                                        operand: (expression 
+                                            (expression 
+                                                (expression (identifier)) 
+                                                identifier: (identifier)
+                                            ) 
+                                            identifier: (identifier)
+                                        ) 
+                                        builtin: (builtin) 
+                                        (argument_list 
+                                            arguments: (expression_list 
+                                                (expression 
+                                                    (expression (identifier)) 
+                                                    identifier: (identifier)
+                                                )
+                                            )
+                                        )
+                                    ) 
+                                    (match_entry 
+                                        guard: (expression (boolean)) 
+                                        body: (body 
+                                            (rule 
+                                                (extend 
+                                                    target: (qualified_identifier (identifier)) 
+                                                    value: (expression 
+                                                        (expression 
+                                                            (expression (identifier)) 
+                                                            identifier: (identifier)
+                                                        ) 
+                                                        builtin: (builtin) 
+                                                        (argument_list 
+                                                            arguments: (expression_list 
+                                                                (expression (identifier)) 
+                                                                (expression 
+                                                                    lhs: (expression 
+                                                                        (expression (identifier)) 
+                                                                        identifier: (identifier)
+                                                                    ) 
+                                                                    rhs: (expression 
+                                                                        (expression (identifier)) 
+                                                                        identifier: (identifier)
+                                                                    )
+                                                                )
+                                                            )
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                ) 
+                (rule 
+                    (match 
+                        target: (expression (boolean)) 
+                        (match_entry 
+                            guard: (expression 
+                                lhs: (expression 
+                                    lhs: (expression 
+                                        (expression (identifier)) 
+                                        builtin: (builtin) 
+                                        (argument_list)
+                                    ) 
+                                    rhs: (expression 
+                                        (expression (identifier)) 
+                                        builtin: (builtin) 
+                                        (argument_list)
+                                    )
+                                ) 
+                                rhs: (expression 
+                                    lhs: (expression 
+                                        (expression (identifier)) 
+                                        builtin: (builtin) 
+                                        (argument_list)
+                                    ) 
+                                    rhs: (expression (number))
+                                )
+                            ) 
+                            body: (body 
+                                (rule 
+                                    (message 
+                                        players: (player_set) 
+                                        content: (expression 
+                                            (quoted_string contents: (string_text))
+                                        )
+                                    )
+                                )
+                            )
+                        ) 
+                        (match_entry 
+                            guard: (expression (boolean)) 
+                            body: (body 
+                                (rule 
+                                    (message 
+                                        players: (player_set) 
+                                        content: (expression 
+                                            (quoted_string 
+                                                contents: (string_text) 
+                                                contents: (string_interpolation 
+                                                    expression: (expression 
+                                                        (expression 
+                                                            (expression (identifier)) 
+                                                            identifier: (identifier)
+                                                        ) 
+                                                        identifier: (identifier)
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                ) 
+                                (rule 
+                                    (for 
+                                        element: (identifier) 
+                                        list: (expression (identifier)) 
+                                        body: (body 
+                                            (rule 
+                                                (assignment 
+                                                    target: (qualified_identifier (identifier) (identifier)) 
+                                                    value: (expression 
+                                                        lhs: (expression 
+                                                            (expression (identifier)) 
+                                                            identifier: (identifier)
+                                                        ) 
+                                                        rhs: (expression (number))
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                ) 
+                (comment) 
+                (rule 
+                    (scores 
+                        keys: (list_literal 
+                            elements: (expression_list 
+                                (expression (quoted_string contents: (string_text)))
+                            )
+                        )
+                    )
+                )
+        )))
+)
